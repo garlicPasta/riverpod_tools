@@ -27,15 +27,15 @@ class FormNotifier<MODEL extends RiverpodForm>
 
   @override
   RiverpodFormState<MODEL> build() {
-    final Iterable<bool?> isValidList = model
-        .map((formValue) => formValue.watch(ref))
-        .map((FormValueState value) => value.isValid);
+    final values = model.map((formValue) => formValue.watch(ref)).toList();
+    final isValidList = values.map((FormValueState value) => value.isValid);
 
     return RiverpodFormState<MODEL>(
       model,
       isValidList.any((v) => v == null)
           ? null
           : isValidList.every((v) => v == true),
+      isInitilaizing: values.any((value) => value.isInitializing),
     );
   }
 }

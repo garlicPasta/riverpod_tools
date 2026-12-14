@@ -47,8 +47,9 @@ abstract class RiverpodForm<RESULT> extends Iterable<FormValue> {
 
 final class RiverpodFormState<MODEL extends RiverpodForm>(
   final MODEL model,
-  final bool? isValid,
-) extends Equatable {
+  final bool? isValid, {
+  final bool isInitilaizing = false,
+}) extends Equatable {
   @override
-  List<Object?> get props => [model, isValid];
+  List<Object?> get props => [model, isValid, isInitilaizing];
 }
