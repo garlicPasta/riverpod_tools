@@ -11,6 +11,21 @@ final class SingleFormValue<VALUE, ERROR>
     this.getSuggestion,
   });
 
+  /// Creates a field without a validator and with [Never] as its error type.
+  static SingleFormValue<V, Never> unvalidated<V>({
+    Value<V?> initial = const Value.sync(null),
+    bool Function(Ref ref)? isEnabled,
+    bool Function(Ref ref)? isVisible,
+    AsyncValue<List<V>> Function(Ref ref)? values,
+    AsyncValue<List<V>> Function(Ref ref, V value)? getSuggestion,
+  }) => SingleFormValue<V, Never>(
+    initial: initial,
+    isEnabled: isEnabled,
+    isVisible: isVisible,
+    values: values,
+    getSuggestion: getSuggestion,
+  );
+
   FormSingleValueState<VALUE, ERROR> watch(Ref ref) =>
       ref.watch(_provider).as<VALUE, ERROR>();
 

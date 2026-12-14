@@ -25,6 +25,19 @@ final class MultiFormValue<T, ERROR, ITEM_ERROR>
     this.options = options?.watch ?? (ref) => AsyncValue.data([]);
   }
 
+  /// Creates a field without validators and with [Never] as both error types.
+  static MultiFormValue<V, Never, Never> unvalidated<V>({
+    Value<List<V>?> initial = const Value.sync(null),
+    bool Function(Ref ref)? isEnabled,
+    bool Function(Ref ref)? isVisible,
+    Value<List<V>>? options,
+  }) => MultiFormValue<V, Never, Never>(
+    initial: initial,
+    isEnabled: isEnabled,
+    isVisible: isVisible,
+    options: options,
+  );
+
   @override
   AsyncValue<ERROR?> watchValidationDynamic(Ref ref, dynamic val) =>
       super.watchValidationDynamic(ref, val is List ? val.cast<T>() : val);
